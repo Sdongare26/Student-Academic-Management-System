@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Courses | AI University</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Outfit',sans-serif;background:#04080f;color:#e2e8f0}
+.navbar-custom{background:rgba(4,8,15,.92);backdrop-filter:blur(12px);border-bottom:1px solid #1a2840;position:fixed;width:100%;top:0;z-index:999;padding:12px 0}
+.nav-brand{font-weight:900;font-size:22px;color:#fff;text-decoration:none}
+.nav-links{display:flex;align-items:center;gap:6px;list-style:none;margin:0;padding:0}
+.nav-links a{color:#94a3b8;text-decoration:none;padding:8px 14px;border-radius:8px;font-size:14px;transition:all .2s}
+.nav-links a:hover,.nav-links a.active{background:rgba(0,245,160,.12);color:#00f5a0}
+.btn-login-nav{background:linear-gradient(135deg,#00f5a0,#38bdf8)!important;color:#04080f!important;font-weight:800!important;border-radius:10px!important;padding:8px 20px!important}
+.course-card{background:#080e1a;border:1px solid #1a2840;border-radius:18px;padding:26px;transition:.25s;height:100%;display:flex;flex-direction:column}
+.course-card:hover{transform:translateY(-5px)}
+.filter-btn{padding:7px 18px;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer;border:1px solid #1a2840;background:#0c1424;color:#94a3b8;transition:.2s;text-decoration:none;display:inline-block}
+.filter-btn.active,.filter-btn:hover{background:rgba(0,245,160,.15);border-color:rgba(0,245,160,.4);color:#00f5a0}
+footer{background:#04080f;border-top:1px solid #1a2840;padding:24px 0;color:#64748b;font-size:13px;text-align:center;margin-top:60px}
+</style>
+</head>
+<body>
+<nav class="navbar-custom">
+  <div class="container d-flex align-items-center justify-content-between">
+    <a href="/" class="nav-brand">🎓 AI University</a>
+    <button class="d-lg-none" style="background:none;border:1px solid #1a2840;border-radius:8px;padding:6px 10px;color:#fff" onclick="document.getElementById('mnav').classList.toggle('d-flex')">☰</button>
+    <ul class="nav-links d-none d-lg-flex" id="mnav">
+      <li><a href="/">Home</a></li><li><a href="/about">About</a></li>
+      <li><a href="/courses" class="active">Courses</a></li><li><a href="/notices">Notices</a></li>
+      <li><a href="/contact">Contact</a></li>
+      <li><a href="/login" class="btn-login-nav">Login →</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div style="padding:130px 0 60px;background:linear-gradient(135deg,#080e1a,#04080f);border-bottom:1px solid #1a2840;text-align:center">
+  <h1 style="font-size:clamp(30px,4vw,54px);font-weight:900;margin-bottom:10px">Our <span style="color:#00f5a0">Courses</span></h1>
+  <p style="color:#64748b;font-size:16px">Explore AI-tracked programs with intelligent performance monitoring</p>
+</div>
+
+<div class="container" style="padding:52px 20px">
+  <!-- Filter buttons -->
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:36px;align-items:center">
+    <span style="color:#64748b;font-size:13px;margin-right:4px">Filter:</span>
+    <a href="/courses?level=all" class="filter-btn {% if active_level=='all' %}active{% endif %}">All Courses</a>
+    <a href="/courses?level=UG"  class="filter-btn {% if active_level=='UG'  %}active{% endif %}">Undergraduate</a>
+    <a href="/courses?level=PG"  class="filter-btn {% if active_level=='PG'  %}active{% endif %}">Postgraduate</a>
+    <a href="/courses?level=PhD" class="filter-btn {% if active_level=='PhD' %}active{% endif %}">PhD</a>
+  </div>
+
+  <div class="row g-4">
+    {% set courses = [
+      ("🖥️","B.Sc. Computer Science","3 Years","120 seats","Algorithms, Data Structures, OS, Networks, DBMS, Web Dev","#00f5a0","UG"),
+      ("🤖","M.Sc. Artificial Intelligence","2 Years","60 seats","ML, Deep Learning, NLP, Computer Vision, Robotics","#38bdf8","PG"),
+      ("📊","M.Sc. Data Science","2 Years","60 seats","Statistics, Big Data, Analytics, Visualization, Python","#a78bfa","PG"),
+      ("💻","MCA","3 Years","90 seats","Programming, Software Eng., Cloud, Security, Mobile Dev","#fbbf24","PG"),
+      ("🔐","B.Tech Cybersecurity","4 Years","80 seats","Network Security, Ethical Hacking, Forensics, Cryptography","#f87171","UG"),
+      ("🌐","B.Tech IoT & Embedded","4 Years","60 seats","Arduino, Raspberry Pi, Sensors, Cloud IoT, RTOS","#00f5a0","UG"),
+      ("📱","B.Sc. Mobile App Dev","3 Years","80 seats","Android, iOS, React Native, Flutter, Firebase","#38bdf8","UG"),
+      ("☁️","M.Tech Cloud Computing","2 Years","40 seats","AWS, Azure, DevOps, Kubernetes, Microservices","#a78bfa","PG"),
+    ] %}
+    {% for c in courses %}
+    {% if active_level == 'all' or active_level == c.level %}
+    <div class="col-md-3 col-sm-6">
+      <div class="course-card" style="border-color:#00f5a022">
+        <div style="font-size:34px;margin-bottom:12px">{% set icons = {'BCOM':'📊','BSC':'🔬','MCOM':'💼','MCA':'💻'} %}{{ icons.get(c.code, '🎓') }}</div>
+        <h5 style="color:#00f5a0;font-weight:800;margin-bottom:6px;font-size:15px">{{ c.name }}</h5>
+        <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+          <span style="background:#00f5a018;color:#00f5a0;border:1px solid #00f5a044;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700">{{ c.duration_years }} Years</span>
+          <span style="background:#1a2840;color:#64748b;padding:3px 10px;border-radius:20px;font-size:11px">60</span>
+          <span style="background:#1a2840;color:#64748b;padding:3px 10px;border-radius:20px;font-size:11px">{{ c.level }}</span>
+        </div>
+        <p style="color:#64748b;font-size:12px;line-height:1.6;margin-bottom:14px;flex:1">{{ c.total_semesters * 4 }} subjects across {{ c.total_semesters }} semesters</p>
+        <a href="/login" style="display:block;text-align:center;padding:9px;background:#00f5a018;border:1px solid #00f5a040;border-radius:9px;color:#00f5a0;font-weight:700;font-size:13px;text-decoration:none;transition:.2s">Enroll Now →</a>
+      </div>
+    </div>
+    {% endif %}
+    {% endfor %}
+  </div>
+</div>
+
+<footer>© {{ current_year }} AI University Academic Portal · All Rights Reserved</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
